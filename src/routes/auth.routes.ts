@@ -1,0 +1,26 @@
+import { Router } from 'express';
+import * as authController from '../controllers/auth.controller';
+import { validate } from '../middlewares/validate';
+import { loginSchema, registerSchema } from '../validations/auth.validation';
+
+const router = Router();
+
+/**
+ * @swagger
+ * /api/v1/auth/register:
+ *   post:
+ *     summary: Register a new user
+ *     tags: [Auth]
+ */
+router.post('/register', validate(registerSchema), authController.register);
+
+/**
+ * @swagger
+ * /api/v1/auth/login:
+ *   post:
+ *     summary: Login a user
+ *     tags: [Auth]
+ */
+router.post('/login', validate(loginSchema), authController.login);
+
+export default router;
